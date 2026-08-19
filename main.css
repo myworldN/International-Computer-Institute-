@@ -1,0 +1,163 @@
+/* ================= GLOBAL RESET ================= */
+* { margin:0; padding:0; box-sizing:border-box; }
+html, body {
+  font-family: 'Segoe UI', Tahoma, sans-serif;
+  background: #f4f6fb;
+  color: #222;
+  min-height: 100vh;
+}
+
+:root {
+  --primary: #0b3d91;
+  --primary-dark: #072a66;
+  --accent: #ffb300;
+  --success: #16a34a;
+  --danger: #dc2626;
+  --warning: #f59e0b;
+  --gray-50: #f9fafb;
+  --gray-100: #f3f4f6;
+  --gray-200: #e5e7eb;
+  --gray-300: #d1d5db;
+  --gray-600: #4b5563;
+  --gray-800: #1f2937;
+  --shadow: 0 4px 20px rgba(0,0,0,0.08);
+}
+
+/* ============ INSTITUTE HEADER ============ */
+.institute-header {
+  background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+  color: #fff;
+  padding: 18px 30px;
+  box-shadow: var(--shadow);
+}
+.institute-brand {
+  display: flex; align-items: center; gap: 18px;
+  max-width: 1300px; margin: 0 auto;
+}
+.institute-name { font-size: 1.5rem; font-weight: 700; letter-spacing: 0.3px; }
+.institute-address { font-size: 0.9rem; opacity: 0.9; margin-top: 2px; }
+
+/* ============ LOGO PLACEHOLDER ============ */
+.logo-placeholder {
+  width: 60px; height: 60px;
+  background: linear-gradient(135deg, var(--accent), #ff8c00);
+  color: #072a66;
+  border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 800; font-size: 1.2rem;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+  overflow: hidden;
+  border: 3px solid #fff;
+}
+.logo-placeholder img { width: 100%; height: 100%; object-fit: cover; }
+
+/* ============ INSTITUTE FOOTER ============ */
+.institute-footer {
+  background: var(--primary-dark);
+  color: #cfd8ec;
+  text-align: center;
+  padding: 20px 15px;
+  margin-top: auto;
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+/* ============ BUTTONS ============ */
+.btn-primary, .btn-secondary, .btn-danger, .btn-success, .btn-warning {
+  padding: 10px 20px; border: none; border-radius: 8px; cursor: pointer;
+  font-size: 0.95rem; font-weight: 600; transition: all 0.2s;
+}
+.btn-primary { background: var(--primary); color: #fff; }
+.btn-primary:hover { background: var(--primary-dark); transform: translateY(-1px); }
+.btn-secondary { background: var(--gray-200); color: var(--gray-800); }
+.btn-secondary:hover { background: var(--gray-300); }
+.btn-danger { background: var(--danger); color: #fff; }
+.btn-danger:hover { background: #b91c1c; }
+.btn-success { background: var(--success); color: #fff; }
+.btn-success:hover { background: #15803d; }
+.btn-warning { background: var(--warning); color: #fff; }
+
+/* ============ ERROR / SUCCESS ============ */
+.error-msg { color: var(--danger); font-size: 0.9rem; margin: 8px 0; min-height: 20px; }
+.success-msg { color: var(--success); font-size: 0.9rem; margin: 8px 0; min-height: 20px; }
+
+/* ============ TABLES ============ */
+table.data-table {
+  width: 100%; border-collapse: collapse; background: #fff;
+  border-radius: 10px; overflow: hidden; box-shadow: var(--shadow);
+}
+table.data-table th {
+  background: var(--primary); color: #fff; padding: 12px; text-align: left; font-weight: 600;
+}
+table.data-table td { padding: 12px; border-bottom: 1px solid var(--gray-200); }
+table.data-table tr:hover td { background: var(--gray-50); }
+
+/* ============ MODAL ============ */
+.modal-overlay {
+  position: fixed; inset: 0; background: rgba(0,0,0,0.5);
+  display: none; align-items: center; justify-content: center; z-index: 999;
+}
+.modal-overlay.show { display: flex; }
+.modal {
+  background: #fff; border-radius: 12px; padding: 25px;
+  max-width: 600px; width: 90%; max-height: 90vh; overflow-y: auto;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+}
+.modal-header {
+  display: flex; justify-content: space-between; align-items: center;
+  margin-bottom: 20px; padding-bottom: 15px; border-bottom: 2px solid var(--gray-100);
+}
+.modal-header h3 { color: var(--primary); }
+.modal-close {
+  background: none; border: none; font-size: 1.5rem; cursor: pointer; color: var(--gray-600);
+}
+
+/* ============ FORM ============ */
+.form-group { margin-bottom: 15px; }
+.form-group label { display: block; font-weight: 600; margin-bottom: 6px; color: var(--gray-800); font-size: 0.9rem; }
+.form-group input, .form-group select, .form-group textarea {
+  width: 100%; padding: 10px 12px; border: 1.5px solid var(--gray-300);
+  border-radius: 8px; font-size: 0.95rem; transition: border 0.2s;
+}
+.form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+  outline: none; border-color: var(--primary);
+}
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+
+/* ============ TOAST ============ */
+.toast {
+  position: fixed; top: 20px; right: 20px;
+  background: var(--gray-800); color: #fff; padding: 12px 20px;
+  border-radius: 8px; box-shadow: var(--shadow); z-index: 9999;
+  animation: slideIn 0.3s;
+}
+.toast.success { background: var(--success); }
+.toast.error { background: var(--danger); }
+@keyframes slideIn { from { transform: translateX(400px); } to { transform: translateX(0); } }
+
+/* ============ WELCOME SCREEN ============ */
+.welcome-screen {
+  position: fixed; inset: 0;
+  background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+  color: #fff; display: flex; align-items: center; justify-content: center;
+  z-index: 10000; transition: opacity 0.6s;
+}
+.welcome-screen.hide { opacity: 0; pointer-events: none; }
+.welcome-content { text-align: center; }
+.welcome-content .logo-placeholder {
+  width: 100px; height: 100px; font-size: 2rem; margin: 0 auto 20px;
+}
+.welcome-content h1 { font-size: 2rem; margin-bottom: 8px; }
+.welcome-address { opacity: 0.9; margin-bottom: 20px; }
+.welcome-loader {
+  width: 40px; height: 40px; border: 4px solid rgba(255,255,255,0.3);
+  border-top-color: #fff; border-radius: 50%; animation: spin 1s linear infinite; margin: 0 auto;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ============ RESPONSIVE ============ */
+@media (max-width: 768px) {
+  .form-row { grid-template-columns: 1fr; }
+  .institute-name { font-size: 1.15rem; }
+  .institute-address { font-size: 0.8rem; }
+}

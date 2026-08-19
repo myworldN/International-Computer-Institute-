@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Exam — International Computer Institute</title>
+<link rel="stylesheet" href="css/main.css">
+<link rel="stylesheet" href="css/exam.css">
+</head>
+<body>
+<div class="exam-wrapper">
+<header class="exam-header">
+  <div>
+    <h2 id="examTitle">Loading...</h2>
+    <div class="sub" id="examSub"></div>
+  </div>
+  <div class="timer-box" id="timer">--:--</div>
+</header>
+
+<main class="exam-body">
+  <div class="question-panel" id="qPanel">Loading...</div>
+  <aside class="question-nav">
+    <h4>Question Palette</h4>
+    <div class="question-grid" id="qGrid"></div>
+    <div class="legend">
+      <div><span class="dot" style="background:#fff;border:1px solid #d1d5db"></span> Not Visited</div>
+      <div><span class="dot" style="background:#eef3ff;border:1px solid #0b3d91"></span> Current</div>
+      <div><span class="dot" style="background:#16a34a"></span> Answered</div>
+      <div><span class="dot" style="background:#f59e0b"></span> Marked</div>
+    </div>
+    <button class="btn-danger" style="width:100%;margin-top:15px;" onclick="submitExam()">Submit Exam</button>
+  </aside>
+</main>
+</div>
+
+<script src="js/institute.js"></script>
+<script src="js/storage.js"></script>
+<script src="js/auth.js"></script>
+<script src="data/question-bank.js"></script>
+<script src="js/utils.js"></script>
+<script src="js/exam.js"></script>
+</body>
+</html>

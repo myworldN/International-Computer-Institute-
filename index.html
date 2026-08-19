@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login — International Computer Institute</title>
+<link rel="stylesheet" href="css/main.css">
+<link rel="stylesheet" href="css/login.css">
+</head>
+<body>
+
+<!-- Welcome Screen -->
+<div id="welcomeScreen" class="welcome-screen">
+  <div class="welcome-content">
+    <div class="logo-placeholder" id="welcomeLogo">ICI</div>
+    <h1>International Computer Institute</h1>
+    <p class="welcome-address">Bahadurganj, Ghazipur – 275201, Uttar Pradesh, India</p>
+    <div class="welcome-loader"></div>
+  </div>
+</div>
+
+<div class="login-wrapper">
+  <header class="institute-header">
+    <div class="institute-brand">
+      <div class="logo-placeholder" id="loginLogo">ICI</div>
+      <div class="institute-info">
+        <h1 class="institute-name">International Computer Institute</h1>
+        <p class="institute-address">Bahadurganj, Ghazipur – 275201, Uttar Pradesh, India</p>
+      </div>
+    </div>
+  </header>
+
+  <main class="login-main">
+    <div class="login-card">
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="student">Student Login</button>
+        <button class="tab-btn" data-tab="admin">Admin Login</button>
+      </div>
+
+      <!-- Student Login Form -->
+      <form id="studentLoginForm" class="login-form active">
+        <h2>Student Portal</h2>
+        <p class="form-hint">Access your exams and view performance</p>
+
+        <div class="form-group">
+          <label for="studentRoll">Roll Number</label>
+          <input type="text" id="studentRoll" placeholder="Enter your Roll Number" required autocomplete="off">
+        </div>
+
+        <div class="form-group">
+          <label for="studentPassword">Password</label>
+          <input type="password" id="studentPassword" placeholder="Enter your Password" required>
+        </div>
+
+        <div id="studentError" class="error-msg"></div>
+
+        <button type="submit" class="btn-primary">Login as Student</button>
+      </form>
+
+      <!-- Admin Login Form -->
+      <form id="adminLoginForm" class="login-form">
+        <h2>Admin Portal</h2>
+        <p class="form-hint">Manage students, exams, and results</p>
+
+        <div class="form-group">
+          <label for="adminUser">Admin Username</label>
+          <input type="text" id="adminUser" placeholder="Admin Username" required autocomplete="off">
+        </div>
+
+        <div class="form-group">
+          <label for="adminPassword">Admin Password</label>
+          <input type="password" id="adminPassword" placeholder="Admin Password" required>
+        </div>
+
+        <div id="adminError" class="error-msg"></div>
+
+        <button type="submit" class="btn-primary">Login as Admin</button>
+        <p class="admin-hint">Default → Username: <b>admin</b>, Password: <b>admin123</b></p>
+      </form>
+    </div>
+  </main>
+
+  <footer class="institute-footer">
+    <p><strong>International Computer Institute</strong> — Bahadurganj, Ghazipur – 275201, Uttar Pradesh, India</p>
+    <p>&copy; <span id="footerYear"></span> All Rights Reserved.</p>
+  </footer>
+</div>
+
+<script src="js/institute.js"></script>
+<script src="js/storage.js"></script>
+<script src="js/auth.js"></script>
+<script src="data/question-bank.js"></script>
+<script>
+  // Welcome screen animation
+  setTimeout(() => {
+    document.getElementById('welcomeScreen').classList.add('hide');
+  }, 1800);
+
+  document.getElementById('footerYear').textContent = new Date().getFullYear();
+
+  // Tabs
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.login-form').forEach(f => f.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById(btn.dataset.tab + 'LoginForm').classList.add('active');
+    });
+  });
+
+  // Student login
+  document.getElementById('studentLoginForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const roll = document.getElementById('studentRoll').value.trim();
+    const pwd  = document.getElementById('studentPassword').value;
+    const res  = Auth.loginStudent(roll, pwd);
+    if (res.ok) {
+      window.location.href = 'student-dashboard.html';
+    } else {
+      document.getElementById('studentError').textContent = res.message;
+    }
+  });
+
+  // Admin login
+  document.getElementById('adminLoginForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const user = document.getElementById('adminUser').value.trim();
+    const pwd  = document.getElementById('adminPassword').value;
+    const res  = Auth.loginAdmin(user, pwd);
+    if (res.ok) {
+      window.location.href = 'admin-dashboard.html';
+    } else {
+      document.getElementById('adminError').textContent = res.message;
+    }
+  });
+</script>
+</body>
+</html>
